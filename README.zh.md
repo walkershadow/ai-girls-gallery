@@ -6,7 +6,7 @@
 
 **在线访问：** https://walkershadow.github.io/ai-girls-gallery/
 
-**体验创作：** 可以在 [AI Creator](https://ai-creator.xprismai.com/) 平台组合使用这些参考图，生成自己的作品。
+**体验创作：** 可以在 [FrameIsle](https://frameisle.xprismai.com/create?promo=ai-girls-gallery) 平台组合使用这些参考图，生成自己的作品。
 
 ## 样例
 

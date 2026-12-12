@@ -11,7 +11,7 @@
   };
   var SIZE = { "3:4": [896, 1152], "2:3": [832, 1248], "4:5": [896, 1120], "9:16": [768, 1344], "1:1": [1024, 1024] };
   var ANG_SD = { "正面": "front view", "上から": "from above", "下から": "from below", "横": "from side", "斜め": "three-quarter view" };
-  var CREATOR = "https://ai-creator.xprismai.com/";
+  var CREATOR = "https://frameisle.xprismai.com/create?promo=ai-girls-gallery";
   var by = {};
 
   function m() { return window.MIXT[A.lang()]; }

@@ -6,7 +6,7 @@ AI画像・動画制作のための、日本語・英語・中国語の3言語�
 
 **オンラインで見る：** https://walkershadow.github.io/ai-girls-gallery/
 
-**作ってみる：** [AI Creator](https://ai-creator.xprismai.com/) で、これらのリファレンスを組み合わせて画像を生成できます。
+**作ってみる：** [FrameIsle](https://frameisle.xprismai.com/create?promo=ai-girls-gallery) で、これらのリファレンスを組み合わせて画像を生成できます。
 
 ## 作例
 

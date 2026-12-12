@@ -6,7 +6,7 @@ A trilingual (English / Chinese / Japanese) reference library for AI image and v
 
 **Online:** https://walkershadow.github.io/ai-girls-gallery/
 
-**Try it:** combine these references in [AI Creator](https://ai-creator.xprismai.com/) to generate your own images.
+**Try it:** combine these references in [FrameIsle](https://frameisle.xprismai.com/create?promo=ai-girls-gallery) to generate your own images.
 
 ## Example
 
