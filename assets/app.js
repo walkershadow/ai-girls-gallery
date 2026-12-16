@@ -8,6 +8,11 @@
 
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
   st.lang = store("lang") || "zh";
+  if (window.FrameIsle.embedded) {
+    st.lang = window.FrameIsle.params.get("lang") || st.lang;
+    var tab = window.FrameIsle.params.get("tab");
+    if (["pose", "portrait", "costume", "depth", "mix"].includes(tab)) st.site = tab;
+  }
   if (!window.UI[st.lang]) st.lang = "zh";
   if (/^#mix/.test(location.hash)) st.site = "mix";
 
@@ -153,6 +158,8 @@
   function thumb(src, alt, box) {
     var i = document.createElement("img");
     i.loading = "lazy"; i.decoding = "async"; i.alt = alt; i.src = src;
+    var fallback = remote(src);
+    i.onerror = function () { i.onerror = null; i.src = fallback; };
     box.appendChild(i);
   }
 
@@ -211,6 +218,7 @@
     acts.appendChild(d);
     var mk = function (lab, fn) { var b = el("button", "btn", lab); b.type = "button"; b.addEventListener("click", fn); return b; };
     var site = st.site, ai = angIdx;
+    acts.appendChild(window.FrameIsle.picker(site, shot.id, st.lang, close));
     acts.appendChild(mk(u("toMix"), function () { window.Mix.put(site, x, ai); this.textContent = u("toMixed"); this.disabled = true; }));
     acts.appendChild(mk(u("prev"), function () { step(-1); }));
     acts.appendChild(mk(u("next"), function () { step(1); }));
@@ -276,4 +284,5 @@
     new IntersectionObserver(function (es) { if (es[0].isIntersecting && shown < list.length) more(); }, { rootMargin: "600px" }).observe($("sentinel"));
   }
   all();
+  window.FrameIsle.ready();
 })();

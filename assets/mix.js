@@ -11,7 +11,6 @@
   };
   var SIZE = { "3:4": [896, 1152], "2:3": [832, 1248], "4:5": [896, 1120], "9:16": [768, 1344], "1:1": [1024, 1024] };
   var ANG_SD = { "正面": "front view", "上から": "from above", "下から": "from below", "横": "from side", "斜め": "three-quarter view" };
-  var CREATOR = "https://frameisle.xprismai.com/create?promo=ai-girls-gallery";
   var by = {};
 
   function m() { return window.MIXT[A.lang()]; }
@@ -52,6 +51,7 @@
   }
   function roll(k) {
     var arr = pool(k), x, n = 0;
+    if (!arr.length) { S.range[k] = "all"; arr = k === "f" ? window.PORTRAIT : pool(k); }
     if (!arr.length) return;
     do { x = arr[Math.floor(Math.random() * arr.length)]; } while (x.id === S[k] && arr.length > 1 && ++n < 9);
     S[k] = x.id;
@@ -279,6 +279,7 @@
     A.full(a, site, full);
     var im = document.createElement("img");
     im.src = thumb; im.alt = desc;
+    im.onerror = function () { im.onerror = null; im.src = A.remote(site, thumb); };
     a.appendChild(im);
     s.appendChild(a);
     var p = A.el("p", "slot-d", desc);
@@ -334,7 +335,16 @@
     acts.appendChild(btn(M.saveBoard, "btn", function () { boardAction(this, false); }));
     if (window.ClipboardItem) acts.appendChild(btn(M.copyBoard, "btn", function () { boardAction(this, true); }));
     var cr = A.el("a", "btn", M.creator);
-    cr.href = CREATOR; cr.target = "_blank"; cr.rel = "noopener";
+    cr.href = window.FrameIsle.entry;
+    if (window.FrameIsle.embedded) cr.textContent = { zh: "导入搭配", en: "Import mix", ja: "取り込む" }[L];
+    cr.onclick = function (e) {
+      e.preventDefault();
+      window.FrameIsle.send({
+        references: R.map(function (r) { return { site: r.site, id: r.id.replace(/_depth$/, "") }; }),
+        prompt: ta.value, aspect: S.aspect, mode: S.target === "chat" ? S.mode : "multi",
+        language: pl(), framing: frame(), angle: S.ang
+      });
+    };
     acts.appendChild(cr);
     pr.appendChild(acts);
 
